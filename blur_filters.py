@@ -1,4 +1,4 @@
-"""Member B: box blur and Gaussian blur (3x3, 5x5) using Member A's convolve().
+"""Sinath Naihouy: box blur and Gaussian blur (3x3, 5x5) using Member A's convolve()."""
 Run:  python blur_filters.py images/photo.jpg
 """
 import sys, os
