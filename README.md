@@ -5,13 +5,13 @@ convolution ourselves (no library convolution) and compare it with the
 built-in filter.
 
 ## Team
-| Member | Name | Part | File |
-|--------|------|------|------|
-| A | Mony Viseth Setha | Convolution basics, `convolve()` | `convolution.py` |
-| B | Sinath Naihouy | Box and Gaussian blur | `blur_filters.py` |
-| C | Pres Samchara | Sharpen + edge detection (Sobel, Laplacian) | `edges_sharpen.py` |
-| D | [name] | Separable kernels (outer product, rank 1, speed) | `separable.py` |
-| E | [name] | Color images, demo, tests, report | `demo.py` |
+| Member | Name              | Part                                             | File               |
+| ------ | ----------------- | ------------------------------------------------ | ------------------ |
+| A      | Mony Viseth Setha | Convolution basics, `convolve()`                 | `convolution.py`   |
+| B      | Sinath Naihouy    | Box and Gaussian blur                            | `blur_filters.py`  |
+| C      | Pres Samchara     | Sharpen + edge detection (Sobel, Laplacian)      | `edges_sharpen.py` |
+| D      | [name]            | Separable kernels (outer product, rank 1, speed) | `separable.py`     |
+| E      | [name]            | Color images, demo, tests, report                | `demo.py`          |
 
 ## How it works
 - A grayscale image is a matrix of pixel values (0-255).
