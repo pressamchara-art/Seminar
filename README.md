@@ -9,7 +9,7 @@ built-in filter.
 |--------|------|------|------|
 | A | [Setha, full name] | Convolution basics, `convolve()` | `convolution.py` |
 | B | Sinath Naihouy | Box and Gaussian blur | `blur_filters.py` |
-| C | [name] | Sharpen + edge detection (Sobel, Laplacian) | `edges_sharpen.py` |
+| C | Pres Samchara | Sharpen + edge detection (Sobel, Laplacian) | `edges_sharpen.py` |
 | D | [name] | Separable kernels (outer product, rank 1, speed) | `separable.py` |
 | E | [name] | Color images, demo, tests, report | `demo.py` |
 
