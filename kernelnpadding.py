@@ -21,6 +21,8 @@ IMAGE_PATH = "image.png"  # <-- put your image file name here
 # ---------------------------------------------------------------------------
 # 1. Our own convolution
 # ---------------------------------------------------------------------------
+
+
 def pad_image(img, kernel):
     """Mirror the border so the output has the same size as the input."""
     kh, kw = kernel.shape
