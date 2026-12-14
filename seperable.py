@@ -2,7 +2,12 @@ import sys
 import cv2
 import numpy as np
 
-from kernelnpadding import pad_image
+def pad_image(img, kernel):
+    """Mirror the border so the output has the same size as the input."""
+    kh, kw = kernel.shape
+    if kh % 2 == 0 or kw % 2 == 0:
+        raise ValueError("Kernel dimensions must be odd")
+    return np.pad(img, ((kh // 2, kh // 2), (kw // 2, kw // 2)), mode="reflect")
 
 def convolve_separable(img, col, row):
     """For K = col x row (outer product): one vertical and one horizontal pass."""
