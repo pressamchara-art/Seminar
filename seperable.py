@@ -2,23 +2,7 @@ import sys
 import cv2
 import numpy as np
 
-path = sys.argv[1] if len(sys.argv) > 1 else "image.png"
-img = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
-if img is None:
-    sys.exit(f"Could not read image: {path}")
-
-col = np.array([1, 2, 1]) / 4        # the column
-row = np.array([1, 2, 1]) / 4        # the row
-kernel = np.outer(col, row)          # column x row = 3x3 kernel
-print(kernel * 16)
-
-one_pass = convolve_fast(img, kernel)                # 2D, 9 weights
-two_pass = convolve_separable(img, col, row)         # column, then row
-print("biggest difference:", np.abs(one_pass - two_pass).max())
-
-cv2.imwrite("separable_blur.png", np.clip(np.rint(two_pass), 0, 255).astype(np.uint8))
-cv2.imwrite("normal_blur.png", np.clip(np.rint(one_pass), 0, 255).astype(np.uint8))
-print("saved separable_blur.png")
+from kernelnpadding import pad_image
 
 def convolve_separable(img, col, row):
     """For K = col x row (outer product): one vertical and one horizontal pass."""
@@ -39,3 +23,22 @@ def convolve_fast(img, kernel):
         for j in range(kernel.shape[1]):
             out += flipped[i, j] * padded[i:i + H, j:j + W]
     return out
+
+path = sys.argv[1] if len(sys.argv) > 1 else "image.png"
+img = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+if img is None:
+    sys.exit(f"Could not read image: {path}")
+
+col = np.array([1, 2, 1]) / 4        # the column
+row = np.array([1, 2, 1]) / 4        # the row
+kernel = np.outer(col, row)          # column x row = 3x3 kernel
+print(kernel * 16)
+
+one_pass = convolve_fast(img, kernel)                # 2D, 9 weights
+two_pass = convolve_separable(img, col, row)         # column, then row
+print("biggest difference:", np.abs(one_pass - two_pass).max())
+
+cv2.imwrite("separable_blur.png", np.clip(np.rint(two_pass), 0, 255).astype(np.uint8))
+cv2.imwrite("normal_blur.png", np.clip(np.rint(one_pass), 0, 255).astype(np.uint8))
+print("saved separable_blur.png")
+
